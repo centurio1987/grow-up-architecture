@@ -27,7 +27,7 @@ const LANES = [
   { ...PATH.search, lines: ['읽기 · 100000', '~ 150000ms · 9칸씩', '노드 0 · 1 · 2 에', '184 · 460 · 184번'], lx: 260, ly: 474, anchor: 'start' as const, order: 4, bx: 236, by: 540 },
   { ...PATH.hold, lines: ['읽기 · 조건부 쓰기 · 100000ms', 's01 에 r1 1행 · r2 0행 → s02', '100100 ~ 101000ms(계산) s03 ~ s12'], lx: 466, ly: 474, anchor: 'start' as const, order: 1, bx: 440, by: 520 },
   { ...PATH.offer, dashed: true, lines: ['앱 연결 · 제안', '100000 ~ 101000ms', '한 기사에 하나씩'], lx: 300, ly: 205, order: 2, bx: 362, by: 260 },
-  { ...VIA.acceptIn, lines: ['HTTPS POST · 수락', '제안한 뒤 2000 ~ 2750ms'], lx: 232, ly: 84, anchor: 'start' as const },
+  { ...VIA.acceptIn, lines: ['HTTPS POST · 수락', '제안한 뒤 2000 ~ 2750ms(가정)'], lx: 232, ly: 84, anchor: 'start' as const },
   { ...VIA.acceptOut, lines: [], lx: 369, ly: 130 },
   { ...PATH.result, dashed: true, lines: ['앱 연결 · 배정 12', '받은 뒤 최대 2750ms', '실패 8 · 받은 뒤 45000ms'], lx: 610, ly: 205, order: 3, bx: 550, by: 260 },
 ];
