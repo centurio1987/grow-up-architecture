@@ -1,0 +1,49 @@
+-- scenario 1: A types Hi, B sees it and adds !, then A and B type at position 0 at the same moment --
+t=0ms A: types H at 0, screen 'H', sends it (base 0)
+t=40ms S1: 1 edit from A (base 0), server seq 1
+t=50ms A: types i at 1, screen 'Hi', keeps it, an edit is not confirmed yet
+t=85ms A: 1 edit confirmed 85ms after typing, sends 1 edit kept meanwhile in 1 message (base 1)
+t=105ms B: screen 'H'
+t=125ms S1: 1 edit from A (base 1), server seq 2
+t=170ms A: 1 edit confirmed 120ms after typing
+t=190ms B: screen 'Hi'
+t=300ms B: types ! at 2, screen 'Hi!', sends it (base 2)
+t=360ms S1: 1 edit from B (base 2), server seq 3
+t=405ms A: screen 'Hi!'
+t=425ms B: 1 edit confirmed 125ms after typing
+t=500ms A: types > at 0, screen '>Hi!', sends it (base 3)
+t=500ms B: types # at 0, screen '#Hi!', sends it (base 3)
+t=540ms S1: 1 edit from A (base 3), server seq 4
+t=560ms S1: 1 edit from B (base 3), moved past 1 edit confirmed after the base, server seq 5
+t=585ms A: 1 edit confirmed 85ms after typing
+t=605ms B: screen '>#Hi!'
+t=605ms A: screen '>#Hi!'
+t=625ms B: 1 edit confirmed 125ms after typing
+result: server, 2 copies and the edit log replay (5 records) are '>#Hi!' (1 distinct document)
+-- scenario 2: five people change one sentence at the same time, 8 edits each 120ms apart, 40 edits --
+ot: 40 edits went in 28 messages, the server transformed 251 times, each edit was confirmed at most 780ms and on every other screen at most 740ms after typing
+ot: server, 5 copies and the edit log replay (40 records) are 'EEeECDDDBCADABBllABACBoBDDEEEoACrldE' (1 distinct document)
+no transform: server 'EBDDEDCCCBAAEBBDCAEDllBABA ACwoErld', A 'EBDDEDCDCBAABDBCBElDlABBAoC wAEorld', B 'EDDDEDCCeAAEBDCAEBBBlAAAAlBBwCoErld', C 'EEDDEDDCBEBAAABBADEDClBClB AwEoCrld', D 'EBCDEDABCAEBBCCAEBDlBABAoACDED orld', E 'BDDCDCEABADBBDCABBlABlAAEECE worldE', edit log replay 'EBDDEDCCCBAAEBBDCAEDllBABA ACwoErld' (6 distinct documents)
+-- scenario 3: C goes offline, doc server S1 stops after writing A's edit and before confirming it, S2 takes over --
+t=140ms S1: 1 edit from A (base 0), server seq 1
+t=185ms A: 1 edit confirmed 85ms after typing
+t=250ms S1: 1 edit from B (base 1), server seq 2
+t=305ms B: 1 edit confirmed 105ms after typing
+t=1550ms S1: 1 edit from B (base 2), server seq 3
+t=1605ms B: 1 edit confirmed 105ms after typing
+t=2040ms S1: 1 edit from A (base 3), server seq 4
+t=2042ms S1: stops before the confirmation of server seq 4 goes out
+t=12000ms assignment: the document moves to S2, which loads the snapshot at server seq 3 and replays 1 edit from the edit log
+t=12000ms A: connects to S2, sends 2 edits not confirmed yet in 1 message (base 3)
+t=12000ms B: connects to S2, sends 1 edit not confirmed yet in 1 message (base 3)
+t=12040ms S2: 2 edits from A (base 3), 1 edit already in the edit log as (A, 2), not applied again, server seq 5
+t=12050ms S2: 1 edit from B (base 3), moved past 2 edits confirmed after the base, server seq 6
+t=12085ms A: 1 edit confirmed 10085ms after typing
+t=12085ms A: 1 edit confirmed 10055ms after typing
+t=12105ms B: 1 edit confirmed 10005ms after typing
+t=15000ms S1: 1 edit from B (base 3), moved past 1 edit confirmed after the base, server seq 5
+t=15000ms S1: writing server seq 5 is refused, the key is already in the edit log, S1 drops the document
+t=20000ms C: connects to S2, sends 3 edits not confirmed yet in 1 message (base 2)
+t=20070ms S2: 3 edits from C (base 2), moved past 4 edits confirmed after the base, server seq 7-9
+t=20145ms C: 3 edits confirmed 19545ms after typing
+result: server, 3 copies and the edit log replay (9 records) are '#crafted?!' (1 distinct document)

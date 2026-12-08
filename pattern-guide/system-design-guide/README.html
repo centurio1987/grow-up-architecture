@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- guide-fp:3475f9b45526ca6ff7e40858566adf4190d8c67e6343f42d554d1b570a06b312 -->
+<!-- guide-fp:929d55d5d82e7b4101c5f96796f6edebc4087d70379a5f164ee664b1af8a24f6 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -498,6 +498,7 @@ tbody tr:last-child td {
 <li><a href="#ag-집계와-근사">AG 집계와 근사</a></li>
 <li><a href="#rd-읽기-증폭">RD 읽기 증폭</a></li>
 <li><a href="#ge-위치와-매칭">GE 위치와 매칭</a></li>
+<li><a href="#sy-협업과-동기화">SY 협업과 동기화</a></li>
 <li><a href="#in-공통-부품">IN 공통 부품</a></li>
 <li><a href="#ai-ai-서비스">AI AI 서비스</a></li>
 </ol>
@@ -568,6 +569,18 @@ tbody tr:last-child td {
 </thead>
 <tbody>
 <tr><td>GE-02</td><td>승차 공유 배차 매칭</td><td>기사 위치는 한 변 1 km 셀의 ID 로 일관 해싱한 노드의 Redis 정렬 집합에 덮어쓰고, 찾을 때는 둘레 9칸에서 30초 안에 위치를 보낸 기사만 읽으며, 제안 · 수락 · 거두기는 기사 기록 한 행에 요청 ID 와 만료 시각을 단 조건부 쓰기로 하고, 요청은 멱등 키를 먼저 적어 하나로 처리함</td><td><a href="ride-hailing-dispatch/ride-hailing-dispatch-guide_v1.0.0.md">ride-hailing-dispatch-guide_v1.0.0.md</a></td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="sy-협업과-동기화">SY 협업과 동기화</h2>
+<p>여러 사람이 같은 데이터를 함께 고치면서도 모두 같은 결과를 보아야 하는 문제입니다.</p>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr><th>사례</th><th>문제</th><th>고른 구조</th><th>가이드</th></tr>
+</thead>
+<tbody>
+<tr><td>SY-01</td><td>실시간 공동 편집</td><td>클라이언트는 친 편집을 자기 사본에 바로 넣고 확정 알림 전에는 쌓아 두었다가 한 메시지로 보냄. 문서 하나를 맡은 문서 서버가 기준 순번 뒤에 서버 순번을 붙인 편집에 맞춰 변환하고 (문서 ID · 서버 순번) 고유 키로 편집 기록에 적은 뒤 확정을 알림. 다시 온 편집은 (클라이언트 ID · 클라이언트 순번)으로 알아봐 한 번만 넣음</td><td><a href="collaborative-editing/collaborative-editing-guide_v1.0.0.md">collaborative-editing-guide_v1.0.0.md</a></td></tr>
 </tbody>
 </table>
 </div>
